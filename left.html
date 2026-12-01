@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阮氏秋草的選單</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            font-family: "Segoe UI", sans-serif;
+            color: white;
+            background: radial-gradient(circle at top left, #202b65, transparent 45%), 
+                        radial-gradient(circle at bottom right, #51176b, transparent 45%), 
+                        #080b18;
+            padding: 15px 5px;
+        }
+
+        /* Thu nhỏ kích thước khung menu cho gọn gàng */
+        .menu-container {
+            width: 100%;
+            max-width: 220px;
+            padding: 12px 10px;
+            border: 1px solid rgba(0, 225, 255, 0.35);
+            border-radius: 16px;
+            background: rgba(15, 22, 45, 0.85);
+            box-shadow: 0 0 20px rgba(0, 225, 255, 0.15);
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .menu-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .menu-item:hover {
+            background: rgba(0, 240, 255, 0.15);
+            border-color: rgba(0, 240, 255, 0.6);
+            transform: translateX(4px);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(90deg, rgba(0, 240, 255, 0.35), rgba(81, 23, 107, 0.6));
+            border-color: #00f0ff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Khung menu chính -->
+    <div class="menu-container">
+        <div class="menu-item" data-url="http://120.124.130.6/c">阮氏秋草的後花園</div>
+        <!-- Thêm mục 期中考 liên kết đến file bài thi r11213001.html của bạn -->
+        <div class="menu-item" data-url="mid.html">期中考</div>
+        <div class="menu-item" data-url="https://r11213001.lovable.app/">首頁 / HOME</div>
+        <div class="menu-item" data-url="https://openai.com">科技 / TECH</div>
+        <div class="menu-item" data-url="https://github.com">專案 / PROJECT</div>
+        <div class="menu-item" data-url="https://www.wikipedia.org">知識 / WIKI</div>
+        <div class="menu-item" data-url="https://reurl.cc/OQ972g">阮氏秋草入AI</div>
+        <div class="menu-item" data-url="https://reurl.cc/27p4r4">成績查詢</div>
+    </div>
+
+    <script>
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                menuItems.forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+
+                const targetUrl = this.getAttribute('data-url');
+                
+                setTimeout(() => {
+                    if (targetUrl) {
+                        const index = Array.from(menuItems).indexOf(this);
+                        
+                        // Mục 0 mở link gốc, các mục nội bộ/web thông thường từ index 1 đến 4 sẽ mở trực tiếp ở khung bên phải (rf)
+                        // Các mục ngoài (WIKI, 健行, 成績查詢) mở tab mới để tránh bị lỗi trắng trang / chặn khung
+                        if (index >= 1 && index <= 4) {
+                            window.open(targetUrl, 'rf');
+                        } else if (index === 0) {
+                            window.open(targetUrl, 'rf');
+                        } else {
+                            window.open(targetUrl, '_blank');
+                        }
+                    }
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>

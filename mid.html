@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>期中考 - R11213001</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffeff4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Phần tiêu đề phía trên */
+        .header {
+            width: 100%;
+            height: 120px;
+            background-color: #ffb6c1; /* Màu hồng nhạt dễ thương */
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 120px;
+            color: #d63384;
+            border-bottom: 3px dashed #ff85a2;
+            position: relative;
+            box-sizing: border-box;
+        }
+        /* Trang trí họa tiết trái tim/nơ cho tiêu đề */
+        .header::before {
+            content: "🎀 💖 ";
+            font-size: 24px;
+        }
+        .header::after {
+            content: " 💖 🎀";
+            font-size: 24px;
+        }
+
+        /* Khung chứa phần dưới */
+        .container {
+            display: flex;
+            height: calc(100vh - 120px);
+        }
+
+        /* Cột bên trái: Mã sinh viên */
+        .left-col {
+            width: 25%;
+            background-color: #ffe4e8;
+            border-right: 3px dashed #ff85a2;
+            text-align: center;
+            padding-top: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .left-col .title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #d63384;
+            margin-bottom: 15px;
+        }
+        .left-col .id-number {
+            font-size: 26px;
+            font-weight: bold;
+            line-height: 1.6;
+            color: #ff5c8d;
+        }
+
+        /* Cột bên phải: Tên học sinh */
+        .right-col {
+            width: 75%;
+            background-color: #fff0f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+            position: relative;
+        }
+        .right-col .name-char {
+            font-size: 55px;
+            font-weight: bold;
+            color: #c71585; /* Màu hồng đậm/tím hồng */
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Họa tiết trang trí nhỏ ở các góc */
+        .decor {
+            position: absolute;
+            font-size: 20px;
+            user-select: none;
+        }
+        .decor-1 { top: 10px; left: 15px; }
+        .decor-2 { bottom: 15px; right: 20px; }
+        .decor-3 { bottom: 15px; left: 15px; }
+    </style>
+</head>
+<body>
+
+    <!-- Tiêu đề trang -->
+    <div class="header">
+        健行資工前端網頁設計期中考
+    </div>
+
+    <!-- Nội dung chia 2 cột -->
+    <div class="container">
+        <!-- Cột trái: Mã sinh viên R11213001 -->
+        <div class="left-col">
+            <span class="decor decor-1">✨</span>
+            <div class="title">學號 🌸</div>
+            <div class="id-number">
+                R<br>
+                1<br>
+                1<br>
+                2<br>
+                1<br>
+                3<br>
+                0<br>
+                0<br>
+                1
+            </div>
+            <span class="decor decor-3">🍓</span>
+        </div>
+
+        <!-- Cột phải: Tên 阮氏秋草 -->
+        <div class="right-col">
+            <div class="name-char">阮</div>
+            <div class="name-char">氏</div>
+            <div class="name-char">秋</div>
+            <div class="name-char">草</div>
+            <span class="decor decor-2">✨ 🎀</span>
+        </div>
+    </div>
+
+</body>
+</html>
